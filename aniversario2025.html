@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Puntajes Aniversario</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fdf6e3;
+      text-align: center;
+      background: url('assets/fondo.png');
+        background-size: fill;
+        background-repeat: no-repeat;
+        background-position: center top;    
+    }
+    h1 {
+      background: pink;
+      padding: 10px;
+      display: inline-block;
+      box-shadow: 3px 3px black;
+    }
+    table {
+      margin: 30% auto;
+      border-collapse: collapse;
+      width: 60%;
+      font-size: 22px;
+    }
+    th, td {
+      border: 2px solid black;
+      padding: 12px;
+    }
+    th {
+      background: #f7f7f7;
+    }
+    .footer {
+      margin-top: 20px;
+      background: pink;
+      display: inline-block;
+      padding: 8px 20px;
+      box-shadow: 3px 3px black;
+    }
+  </style>
+</head>
+<body>
+
+
+  <table>
+    <tr>
+      <th>Equipo</th>
+      <th>Puntos</th>
+    </tr>
+    <tr>
+      <td>🇪🇬 Egipto</td>
+      <td id="egipto">xxx</td>
+    </tr>
+    <tr>
+      <td>🏛️ Grecia</td>
+      <td id="grecia">xxx</td>
+    </tr>
+    <tr>
+      <td>🇯🇵 Japón</td>
+      <td id="japon">xxx</td>
+    </tr>
+    <tr>
+      <td>🪖 Vikingos</td>
+      <td id="vikingos">xxx</td>
+    </tr>
+  </table>
+
+
+
+  <script>
+    async function cargarPuntajes() {
+      try {
+        const response = await fetch("puntajes.json"); // archivo externo
+        const data = await response.json();
+
+        document.getElementById("egipto").textContent = data.egipto;
+        document.getElementById("grecia").textContent = data.grecia;
+        document.getElementById("japon").textContent = data.japon;
+        document.getElementById("vikingos").textContent = data.vikingos;
+      } catch (error) {
+        console.error("Error cargando puntajes:", error);
+      }
+    }
+
+    // actualizar cada 5 segundos
+    setInterval(cargarPuntajes, 5000);
+    cargarPuntajes();
+  </script>
+
+</body>
+</html>
